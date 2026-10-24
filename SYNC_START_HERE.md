@@ -42,3 +42,7 @@
 - `sync/manifest.json` 版本清单
 
 **重要**：当前是 GitHub 中的知识库发布，不等于 Grok Bot 已接入或已自动读取。只有 Grok 成功读取并在其会话中确认，才算同步完成。
+
+## 一键迁移 / 文件上传备选
+
+如 Grok 没有 GitHub 连接器，可在 GitHub 网页中登录仓库后下载根目录的 `MAIYA_CONTEXT_FOR_GROK.md`（由全部 12 个知识模块自动合并），再把该文件作为附件上传至 Grok Bot；或复制其全文发送到 Grok 会话。这是**人工导入**，并不会自动监听 GitHub 更新。
