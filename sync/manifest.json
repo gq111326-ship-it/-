@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "knowledge_version": "2026-10-25-v1.0",
+  "owner": "MAIYA AI LAB",
+  "repository": "gq111326-ship-it/-",
+  "visibility_required": "private",
+  "language": "zh-CN",
+  "created_at": "2026-10-25",
+  "source": "User ChatGPT conversational context and user-confirmed professional preferences; historical plans explicitly labeled",
+  "read_first": [
+    "SYNC_START_HERE.md",
+    "AGENTS.md",
+    "config/agent-policy.md",
+    "knowledge/INDEX.md"
+  ],
+  "knowledge_files": [
+    "knowledge/00-user-profile.md",
+    "knowledge/01-brand-strategy.md",
+    "knowledge/02-products-pricing.md",
+    "knowledge/03-projects-cases.md",
+    "knowledge/04-social-content.md",
+    "knowledge/05-creative-production.md",
+    "knowledge/06-technology-and-automation.md",
+    "knowledge/07-events-and-weddings.md",
+    "knowledge/08-priorities-and-backlog.md",
+    "knowledge/09-collaboration-rules.md",
+    "knowledge/10-chronology.md",
+    "knowledge/11-general-preferences.md"
+  ],
+  "sync_prompt": "prompts/grokbot-knowledge-sync.md",
+  "expected_ack": "outbox/MAIYA-20261025-KNOWLEDGE-ACK.json",
+  "sensitivity_policy": "professional and low-sensitivity data only; no credentials, health, intimate relationships, private finances, or unapproved customer PII",
+  "grok_access_verified": false,
+  "note": "Repository files are published; Grok read/write access is not yet independently confirmed."
+}
