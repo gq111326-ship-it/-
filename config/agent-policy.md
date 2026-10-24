@@ -17,3 +17,6 @@
 5. The owner must authorize any external posting or irreversible changes.
 
 Repo visibility must remain PRIVATE. Do not request tokens, passwords, session cookies, or increased permissions to get around blocked access.
+
+## Professional context reads
+Both agents should consult `SYNC_START_HERE.md` and `knowledge/INDEX.md` before work, but do not treat the knowledge base as giving new account privileges. The owner controls Grok access and can revoke it. No private sensitive history is to be copied into the repository.
