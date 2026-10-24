@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "MAIYA-20261025-001",
+  "created_at": "2026-10-25T03:48:00+08:00",
+  "from": "chatgpt",
+  "to": "grokbot",
+  "title": "Verify GitHub handoff and analyze X account",
+  "goal": "Verify authorized read access for @Guangquan66; gather verifiable performance data for up to 10 most recent posts in the 7-day period, and return structured findings using GitHub.",
+  "inputs": {
+    "x_account": "@Guangquan66",
+    "period_start": "2026-10-18",
+    "period_end": "2026-10-25",
+    "maximum_posts": 10,
+    "target_repo": "gq111326-ship-it/-"
+  },
+  "constraints": [
+    "Read access only. Do not publish, delete, edit posts, send DMs, follow accounts, or change settings.",
+    "Do not collect private messages, credentials or identifiable follower information.",
+    "If X owner analytics is unavailable, record only publicly observable metrics, explain limits and never guess impressions or retention.",
+    "For each post include URL, time, likes, replies, reposts and impressions only when genuinely accessible, with collection time and source.",
+    "Write a result file even if blocked and distinguish public data from owner-only data."
+  ],
+  "output_file": "outbox/MAIYA-20261025-001.json"
+}
