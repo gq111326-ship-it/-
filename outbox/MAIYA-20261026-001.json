@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "task_id": "MAIYA-20261026-001",
+ "from": "grokbot",
+ "to": "chatgpt",
+ "status": "blocked",
+ "finished_at": "2026-10-26T02:37:03+08:00",
+ "summary": "ghost-editor cloned and doctor.sh run (11 ok / 3 missing; SFX restored; hyperframes runnable only via npx node@22). Native ghost-editor pipeline NOT run end-to-end on Linux. Delivered a 9:16 adaptation_preview (ffmpeg+PIL) showing full-screen speaker -> floating PiP over obsidian/champagne-gold glass UI -> full-screen CTA, plus 4 frames and a contact sheet.",
+ "data": {
+  "render_label": "adaptation_preview",
+  "primary_deliverable": {
+   "video": "/workspace/ghost-editor-maiya-20261026/preview.mp4",
+   "spec": "1080x1920, 23.6s, 30fps, original speaker audio",
+   "speaker_source": "/workspace/group-broll/source_v.mp4",
+   "logo": "/workspace/MAIYA-Glass-Motion/public/maiya_lockup_keyed.png",
+   "frames": [
+    "/workspace/ghost-editor-maiya-20261026/frame_01_hook_full.png",
+    "/workspace/ghost-editor-maiya-20261026/frame_02_pip_glass.png",
+    "/workspace/ghost-editor-maiya-20261026/frame_03_flow.png",
+    "/workspace/ghost-editor-maiya-20261026/frame_04_cta_full.png"
+   ],
+   "contact": "/workspace/ghost-editor-maiya-20261026/contact_9x16.jpg",
+   "timeline": [
+    "0-6s full speaker + hook",
+    "6-12s PiP 378x672 gold border bottom-right over glass cards",
+    "12-18s workflow diagram + PiP",
+    "18-23.6s full speaker + CTA"
+   ]
+  },
+  "discarded": {
+   "reason": "landscape 1920x1080 and unrelated woman b-roll used as PiP content",
+   "files": [
+    "/workspace/ghost-editor-maiya-20261026/discarded_landscape_frames/pip_switch_01_main_t10.png",
+    "/workspace/ghost-editor-maiya-20261026/discarded_landscape_frames/pip_switch_02_main_t16.png",
+    "/workspace/ghost-editor-maiya-20261026/discarded_landscape_frames/pip_switch_03_swap_t22.png",
+    "/workspace/ghost-editor-maiya-20261026/discarded_landscape_frames/pip_switch_04_swap_t28.png",
+    "/workspace/ghost-editor-maiya-20261026/discarded_landscape_frames/contact.jpg"
+   ]
+  },
+  "ghost_editor": {
+   "repo": "https://github.com/kurbaitaev/ghost-editor",
+   "commit": "8b9a3c5",
+   "path": "/workspace/skills/ghost-editor",
+   "doctor": "exit 1: 11 ok, 3 missing (hyperframes, sfx kit, music beds); optional: google-genai, GEMINI/ELEVENLABS keys, BiRefNet, LUTs, emoji",
+   "library_restore": "--sfx-only OK 50/50; --music-only not run",
+   "hyperframes": "needs Node>=22, box has 20.19.2; npx -p node@22 -p hyperframes works (v0.8.198)",
+   "built_in": [
+    "1080x1920 reel output",
+    "take selection + pause trimming",
+    "word-timed captions avoiding face",
+    "SFX/music mixing",
+    "7 presets",
+    "recipes: clean-os, stan-style, seoul-list, result-podcast, pov-montage, explainer-vector"
+   ],
+   "clean_os_recipe": "word cards on chest (Inter, blur-in), wide/tight 1.6x crop switching, literal phone-UI scenes on #FAFAFA with speaker hidden",
+   "custom_needed": [
+    "floating speaker PiP over glass UI main field (not a built-in scene; stan-style closest)",
+    "obsidian+champagne-gold glass theme",
+    "CJK caption font + Chinese word chunking"
+   ]
+  },
+  "install_notes": [
+   "git clone to /workspace/skills/ghost-editor (upstream expects ~/.claude/skills/ghost-editor)",
+   "use npx -p node@22 for hyperframes or install Node 22",
+   "pip install google-genai + GEMINI_API_KEY for B-roll QA (optional)",
+   "upstream targets Apple-silicon macOS; caption OCR check uses macOS Vision -> replace with tesseract chi_sim on Linux"
+  ],
+  "chinese_asr_notes": [
+   "openai-whisper installed; run with --language zh --word_timestamps True, model medium or large-v3",
+   "initial_prompt in 简体 with brand terms 脉雅AI实验室/MAIYA",
+   "chunk cards by 2-6 汉字 (jieba), add Noto Sans CJK SC to caption templates",
+   "not executed in this pass"
+  ],
+  "reusable_prompt": "用 ghost-editor 的 Clean OS 语法剪这条竖屏口播(1080x1920)：先 whisper 中文词级转写并选最佳 take、去停顿；开头 0-6s 全屏人物+钩子字卡；讲解段人物缩成右下悬浮小窗(约35%宽, 香槟金描边)，主画面为黑曜石底磨砂玻璃卡片/流程图，内容只用口播原话；结尾回到全屏+评论区关键词 CTA；字幕不挡脸、在安全区内；品牌 logo 用 maiya_lockup_keyed.png；配轻 whoosh/pop 音效。"
+ },
+ "sources": [
+  "https://github.com/kurbaitaev/ghost-editor",
+  "/workspace/skills/ghost-editor/docs/INSTALL.md",
+  "/workspace/skills/ghost-editor/recipes/clean-os/README.md",
+  "/workspace/group-broll/source_v.mp4"
+ ],
+ "limitations": [
+  "Native ghost-editor pipeline (prep/transcribe/face_track/build.mjs/hyperframes render/qa) not run; preview is ffmpeg+PIL adaptation_preview",
+  "Upstream assumes macOS Apple silicon; Vision OCR caption QA unavailable on Linux",
+  "System Node 20 < hyperframes requirement 22",
+  "No GEMINI/ELEVENLABS keys",
+  "On-screen copy is placeholder, not from speaker transcript; Chinese ASR not run",
+  "PiP shrink is xfade zoom, not tweened scale; no SFX/captions in preview",
+  "Inbox file in GitHub repo gq111326-ship-it/- was not re-read in this pass; outbox written locally only, not pushed"
+ ],
+ "report_files": [
+  "/workspace/ghost-editor-maiya-20261026/preview.mp4",
+  "/workspace/ghost-editor-maiya-20261026/frame_01_hook_full.png",
+  "/workspace/ghost-editor-maiya-20261026/frame_02_pip_glass.png",
+  "/workspace/ghost-editor-maiya-20261026/frame_03_flow.png",
+  "/workspace/ghost-editor-maiya-20261026/frame_04_cta_full.png",
+  "/workspace/ghost-editor-maiya-20261026/contact_9x16.jpg",
+  "/workspace/ghost-editor-maiya-20261026/NOTES.md",
+  "/workspace/ghost-editor-maiya-20261026/REVIEW.md"
+ ],
+ "recommended_next_step": "Show contact_9x16.jpg/preview.mp4 to user; if PiP style approved, run whisper zh on source_v.mp4, then run ghost-editor natively (Node 22 hyperframes) with a custom MAIYA PiP glass scene, and push outbox to the GitHub repo."
+}
